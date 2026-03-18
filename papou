@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Anniversaire Papou 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    background: #f5f0e8;
+    color: #2d3a2e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    overflow-x: hidden;
+  }
+
+  .bg-blobs {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+  }
+
+  .blob-1 { width: 400px; height: 400px; background: #4caf7d; top: -100px; left: -100px; }
+  .blob-2 { width: 350px; height: 350px; background: #e8763a; top: 30%; right: -80px; }
+  .blob-3 { width: 300px; height: 300px; background: #3a8fbf; bottom: -80px; left: 20%; }
+  .blob-4 { width: 250px; height: 250px; background: #f5c842; top: 10%; left: 40%; }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .intro { animation: fadeIn 1.2s ease both; }
+
+  .intro .date-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #e8763a;
+    margin-bottom: 1.2rem;
+  }
+
+  .intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: #1a2e1c;
+    margin-bottom: 0.6rem;
+  }
+
+  .intro h1 em { font-style: italic; color: #3a8fbf; }
+
+  .intro .subtitle {
+    font-size: 1rem;
+    color: #5a6e5c;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .clue-area { animation: fadeIn 1.5s 0.3s ease both; }
+
+  .clue-card {
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(60,130,80,0.15);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    margin-bottom: 1.5rem;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(60,130,80,0.08);
+  }
+
+  .clue-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4caf7d, #3a8fbf, #e8763a);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .clue-number {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #3a8fbf;
+    margin-bottom: 1rem;
+  }
+
+  .clue-icon {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    animation: iconPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes iconPop {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .clue-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: #1a2e1c;
+    animation: fadeSlideUp 0.5s 0.1s ease both;
+  }
+
+  .clue-hint {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #7a9e7e;
+    animation: fadeSlideUp 0.5s 0.2s ease both;
+    font-style: italic;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .progress {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(60,143,191,0.15);
+    border: 1.5px solid rgba(60,143,191,0.3);
+    transition: all 0.4s;
+  }
+
+  .progress-dot.active {
+    background: #3a8fbf;
+    border-color: #3a8fbf;
+    box-shadow: 0 0 10px rgba(58,143,191,0.4);
+  }
+
+  .progress-dot.done { background: #4caf7d; border-color: #4caf7d; }
+
+  .btn-row {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #3a8fbf, #4caf7d);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(58,143,191,0.25);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(58,143,191,0.35);
+  }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.7);
+    color: #5a6e5c;
+    border: 1px solid rgba(60,130,80,0.2);
+  }
+
+  .btn-secondary:hover { background: rgba(255,255,255,0.95); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0) !important; }
+  .btn-hidden { display: none !important; }
+
+  .reveal-section { display: none; animation: fadeIn 0.8s ease both; }
+  .reveal-section.visible { display: block; }
+
+  .reveal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    color: #1a2e1c;
+    margin-bottom: 2rem;
+    line-height: 1.3;
+  }
+
+  .gift-cards { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+
+  .gift-card {
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(60,130,80,0.15);
+    border-radius: 16px;
+    padding: 1.4rem 1.6rem;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    animation: fadeSlideUp 0.6s var(--delay) ease both;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+
+  .gift-card-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
+
+  .gift-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: #1a2e1c;
+    margin-bottom: 0.35rem;
+  }
+
+  .gift-card-desc { font-size: 0.88rem; color: #5a6e5c; line-height: 1.65; }
+
+  .signature {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(60,130,80,0.15);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: #5a6e5c;
+    line-height: 1.9;
+  }
+
+  .signature strong { color: #e8763a; font-style: normal; font-weight: 400; }
+  .hearts { font-size: 1.3rem; margin-top: 0.6rem; }
+
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: -10px;
+    animation: confettiFall var(--dur) var(--delay) ease-in forwards;
+    border-radius: var(--r);
+    background: var(--col);
+    transform: rotate(var(--rot));
+  }
+
+  @keyframes confettiFall {
+    to {
+      top: 110%;
+      left: calc(var(--startx) + var(--drift));
+      transform: rotate(calc(var(--rot) + 900deg));
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+</div>
+<div class="confetti-container" id="confetti"></div>
+
+<div class="container">
+
+  <div class="intro">
+    <p class="date-label">Un cadeau un peu spécial</p>
+    <h1>Joyeux anniversaire,<br><em>Papou !</em></h1>
+    <p class="subtitle">
+      On a préparé quelque chose pour toi.<br>
+      Suis les indices&hellip; et découvre ce qu'on t'a préparé ! 🎁
+    </p>
+  </div>
+
+  <div class="clue-area" id="clueArea">
+    <div class="progress" id="progress"></div>
+
+    <div class="clue-card">
+      <p class="clue-number" id="clueNumber">Indice 1 / 3</p>
+      <div class="clue-icon" id="clueIcon">🕯️</div>
+      <p class="clue-text" id="clueText"></p>
+      <p class="clue-hint" id="clueHint"></p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary btn-hidden" id="prevBtn" onclick="prevStep()">← Retour</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextStep()">Indice suivant →</button>
+    </div>
+  </div>
+
+  <div class="reveal-section" id="revealSection">
+    <p class="reveal-title">🎊 Joyeux weekend d'anniversaire !!!</p>
+
+    <div class="gift-cards">
+      <div class="gift-card" style="--delay: 0.1s">
+        <div class="gift-card-icon">🕯️</div>
+        <div class="gift-card-body">
+          <p class="gift-card-title">Une soirée Candle Light — U2</p>
+          <p class="gift-card-desc">Les plus grands titres de U2 réinterprétés à la lueur de centaines de bougies. Une atmosphère magique pour une soirée inoubliable.</p>
+        </div>
+      </div>
+      <div class="gift-card" style="--delay: 0.25s">
+        <div class="gift-card-icon">🏛️</div>
+        <div class="gift-card-body">
+          <p class="gift-card-title">Une nuit dans le plus vieil hôtel de Lyon</p>
+          <p class="gift-card-desc">Avec accès aux bains souterrains et un petit-déjeuner buffet à volonté pour bien commencer la journée.</p>
+        </div>
+      </div>
+      <div class="gift-card" style="--delay: 0.4s">
+        <div class="gift-card-icon">🎨</div>
+        <div class="gift-card-body">
+          <p class="gift-card-title">L'exposition immersive Claude Monet</p>
+          <p class="gift-card-desc">Au Studio 24 — plonge dans l'univers impressionniste de Monet, des nymphéas aux cathédrales, dans une expérience visuelle et sensorielle totale.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="signature">
+      Avec tout notre amour,<br>
+      <strong>Marine &amp; Ilona</strong><br>
+      <em>et Sansan qui sera bien sûr de la partie !</em>
+      <div class="hearts">🧡💚💙</div>
+    </p>
+  </div>
+
+</div>
+
+<script>
+  const clues = [
+    {
+      icon: "🕯️",
+      number: "Indice 1 / 3",
+      text: "Ce soir-là, des centaines de flammes illumineront la salle… Le groupe qui jouera a chanté Sunday Bloody Sunday et With or Without You, et a fait le tour du monde avec un citron géant.",
+      hint: "La musique se vit mieux à la lumière d'une bougie…"
+    },
+    {
+      icon: "🏛️",
+      number: "Indice 2 / 3",
+      text: "Une nuit dans un lieu plus vieux que tes arrière-arrière-grands-parents, un plouf sous terre et un gueuleton pour bien commencer la journée !",
+      hint: "😄 🛁 🥐"
+    },
+    {
+      icon: "🎨",
+      number: "Indice 3 / 3",
+      text: "Un peintre, de l'eau, des couleurs partout… et une question : t'es-tu déjà senti tout petit devant un tableau ?",
+      hint: "Les nymphéas n'ont jamais été aussi grands…"
+    }
+  ];
+
+  let step = 0;
+
+  function buildProgress() {
+    const p = document.getElementById('progress');
+    clues.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'progress-dot' + (i === 0 ? ' active' : '');
+      d.id = 'dot-' + i;
+      p.appendChild(d);
+    });
+  }
+
+  function renderClue(index) {
+    const c = clues[index];
+    const icon = document.getElementById('clueIcon');
+    const text = document.getElementById('clueText');
+    const hint = document.getElementById('clueHint');
+    const num  = document.getElementById('clueNumber');
+
+    icon.style.animation = 'none';
+    text.style.animation = 'none';
+    hint.style.animation = 'none';
+    void icon.offsetWidth;
+    icon.style.animation = '';
+    text.style.animation = '';
+    hint.style.animation = '';
+
+    icon.textContent = c.icon;
+    text.textContent = c.text;
+    hint.textContent = c.hint;
+    num.textContent  = c.number;
+
+    clues.forEach((_, i) => {
+      const dot = document.getElementById('dot-' + i);
+      dot.className = 'progress-dot' + (i < index ? ' done' : i === index ? ' active' : '');
+    });
+
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    nextBtn.textContent = index === clues.length - 1 ? "Révéler le cadeau 🎁" : "Indice suivant →";
+    index > 0 ? prevBtn.classList.remove('btn-hidden') : prevBtn.classList.add('btn-hidden');
+  }
+
+  function nextStep() {
+    if (step < clues.length - 1) { step++; renderClue(step); }
+    else showReveal();
+  }
+
+  function prevStep() {
+    if (step > 0) { step--; renderClue(step); }
+  }
+
+  function showReveal() {
+    document.getElementById('clueArea').style.display = 'none';
+    document.getElementById('revealSection').classList.add('visible');
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    const colors = [
+      '#4caf7d','#3a8fbf','#e8763a','#f5c842',
+      '#e84393','#a855f7','#ef4444','#22d3ee',
+      '#f97316','#eab308','#ec4899','#10b981',
+      '#6366f1','#f43f5e','#84cc16','#0ea5e9'
+    ];
+    const container = document.getElementById('confetti');
+    for (let i = 0; i < 140; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      const startx = Math.random() * 100;
+      const size = 7 + Math.random() * 9;
+      p.style.width  = size + 'px';
+      p.style.height = size + 'px';
+      p.style.setProperty('--col', colors[Math.floor(Math.random()*colors.length)]);
+      p.style.setProperty('--dur', (2.5 + Math.random()*2) + 's');
+      p.style.setProperty('--delay', (Math.random()*2) + 's');
+      p.style.setProperty('--rot', Math.random()*360 + 'deg');
+      p.style.setProperty('--r', Math.random() > 0.4 ? '50%' : '2px');
+      p.style.setProperty('--startx', startx + '%');
+      p.style.setProperty('--drift', ((Math.random()-0.5)*350) + 'px');
+      p.style.left = startx + '%';
+      container.appendChild(p);
+    }
+    setTimeout(() => container.innerHTML = '', 7000);
+  }
+
+  buildProgress();
+  renderClue(0);
+</script>
+</body>
+</html>
